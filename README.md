@@ -44,15 +44,13 @@ Deleting a user cascades to their data.
 3. Point the app at your instance. The connection string is set in three places: `App.config`, `LoginForm.cs` and `MainForm.cs`. Replace the `Data Source` value in each with your server name, for example `(localdb)\MSSQLLocalDB`.
 4. Build and run.
 
-**Known setup quirks**
+**Known setup quirk**
 
-- **Run the SQL script twice.** `SQLQuery_Users.sql` creates `Workouts` before the `WorkoutTemplates` table it references, so the first run stops at that foreign key. The second run creates the rest.
 - **Turn off encryption for LocalDB.** If you use LocalDB, set `Encrypt=False` in the connection strings, or the connection fails during the TLS handshake.
 
 ## What I'd do next
 
 - Move the connection string into `App.config` only.
-- Fix the table order in the SQL script so it runs in one pass.
 
 ## Author
 
