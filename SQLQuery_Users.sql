@@ -60,6 +60,30 @@ CREATE TABLE dbo.Users
 GO
 
 
+    -- exercises data
+CREATE TABLE dbo.Exercises
+(
+    ExerciseID          INT                 IDENTITY(1,1) PRIMARY KEY,
+    ExerciseName        NVARCHAR(100)       NOT NULL UNIQUE,
+    MuscleGroup         NVARCHAR(50),       -- e.g., Chest, Legs
+    Instructions        NVARCHAR(MAX)
+);
+GO
+
+
+    -- workout data
+CREATE TABLE dbo.WorkoutTemplates
+(
+    TemplateID          INT                 IDENTITY(1,1) PRIMARY KEY,
+    UserID              INT                 NOT NULL FOREIGN KEY REFERENCES dbo.Users(UserID) ON DELETE CASCADE,
+    TemplateName        NVARCHAR(100)       NOT NULL,
+    Note                NVARCHAR(MAX)       NULL,
+    DateCreated         DATETIME            DEFAULT GETDATE(),
+    IsPrebuilt		    BIT                 DEFAULT 0       -- 0 = Custom, 1 = Prebuilt
+);
+GO
+
+
     -- history data
 CREATE TABLE dbo.Workouts
 (
@@ -97,28 +121,8 @@ CREATE TABLE dbo.WorkoutExerciseSets
 GO
 
 
-    -- exercises data
-CREATE TABLE dbo.Exercises
-(
-    ExerciseID          INT                 IDENTITY(1,1) PRIMARY KEY,
-    ExerciseName        NVARCHAR(100)       NOT NULL UNIQUE,
-    MuscleGroup         NVARCHAR(50),       -- e.g., Chest, Legs
-    Instructions        NVARCHAR(MAX)
-);
-GO
 
 
-    -- workout data
-CREATE TABLE dbo.WorkoutTemplates
-(
-    TemplateID          INT                 IDENTITY(1,1) PRIMARY KEY,
-    UserID              INT                 NOT NULL FOREIGN KEY REFERENCES dbo.Users(UserID) ON DELETE CASCADE,
-    TemplateName        NVARCHAR(100)       NOT NULL,
-    Note                NVARCHAR(MAX)       NULL,
-    DateCreated         DATETIME            DEFAULT GETDATE(),
-    IsPrebuilt		    BIT                 DEFAULT 0       -- 0 = Custom, 1 = Prebuilt
-);
-GO
 
 
 CREATE TABLE dbo.WorkoutTemplateExercises
