@@ -131,6 +131,7 @@ namespace TrainSMARTApp
             LoadExerciseButtons(null, null);
             LoadWeeklyWorkoutChart(_loggedInUser.UserID, connectionString);
             ShowMenu(panel_Menu_Profile, cuiButton_Menu_Profile);
+            UseDarkScrollbars(this);
 
 
             
@@ -3189,6 +3190,28 @@ namespace TrainSMARTApp
                         }
                     }
                 }
+            }
+        }
+
+        // DARK SCROLLBARS
+        // The scrolling panels use the standard Windows scrollbar, which is light grey against the dark screens.
+        // Windows 10 (1809 or newer) and 11 draw it dark when the control uses the "DarkMode_Explorer" theme;
+        // older versions of Windows ignore this and keep the light one.
+
+        [System.Runtime.InteropServices.DllImport("uxtheme.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern int SetWindowTheme(IntPtr hWnd, string pszSubAppName, string pszSubIdList);
+
+        private static void UseDarkScrollbars(Control root)
+        {
+            foreach (Control control in root.Controls)
+            {
+                if (control is ScrollableControl scrollable && scrollable.AutoScroll)
+                {
+                    var c = control;
+                    if (c.IsHandleCreated) SetWindowTheme(c.Handle, "DarkMode_Explorer", null);
+                    else c.HandleCreated += (s, e) => SetWindowTheme(c.Handle, "DarkMode_Explorer", null);
+                }
+                UseDarkScrollbars(control);
             }
         }
     }
